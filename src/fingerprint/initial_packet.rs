@@ -409,4 +409,3 @@ fn collect_crypto_frames(payload: &[u8]) -> Result<Vec<CryptoFragment>, Error> {
 pub fn hp_mask(hp_key: &[u8; 16], sample: &[u8; 16]) -> [u8; 5] {
     aes_hp_mask(hp_key, sample)
 }
-

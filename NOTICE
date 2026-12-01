@@ -1,0 +1,21 @@
+frivane-quic
+
+This crate is derived from the AEGIS QUIC implementation and its browser
+profile data. Original project attribution is retained:
+
+Copyright (c) AEGIS contributors
+
+Authored workspace packages declare MIT OR Apache-2.0 in Cargo.toml.
+The project license texts do not relicense third-party code or historical
+operational evidence.
+
+The two preceding licensing statements and copyright notice are reproduced
+from the original project NOTICE and LICENSE-MIT. This standalone distribution
+contains only QUIC/browser behavior, with a new configuration API, standalone
+profile parser and tests. It uses registry dependencies rather than the
+original project's local Quinn/AWS-LC patches.
+
+Quinn, AWS-LC/BoringSSL-derived inputs, ring, Rustls and other dependencies
+retain their original notices under licenses/. THIRD-PARTY-NOTICES.md indexes
+the exact copies; licenses/INDEX.json records source package versions and
+SHA-256 digests. These notices do not relicense third-party components.

@@ -3,20 +3,25 @@
 //! The profile is TOML data. See the README for known wire differences.
 #![warn(missing_docs)]
 
+mod client;
+mod config;
 mod crypto;
 mod error;
+mod ffi;
 #[cfg(test)]
+#[allow(dead_code)] // Test-only protocol inspection helpers.
 mod fingerprint;
 mod level;
+mod profile;
 mod session;
 mod verify;
-mod config;
-mod ffi;
-mod profile;
-mod client;
 
 pub use client::ClientConfig;
 pub use config::ctx::Trust;
 pub use error::Error;
-pub use verify::PeerVerifier;
 pub use profile::Profile;
+pub use session::handshake_data::HandshakeData;
+pub use verify::PeerVerifier;
+
+#[cfg(test)]
+mod first_flight_tests;

@@ -15,6 +15,4 @@ pub mod ctx;
 pub mod extensions;
 pub mod groups;
 #[cfg(windows)]
-pub mod trust_anchor_hint;
-#[cfg(windows)]
 pub mod windows_trust;

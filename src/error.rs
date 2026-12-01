@@ -2,6 +2,7 @@
 
 use std::fmt;
 
+/// Failure to configure a profile, establish TLS, or process QUIC cryptography.
 #[derive(Debug)]
 #[non_exhaustive]
 pub enum Error {

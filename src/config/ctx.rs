@@ -46,11 +46,16 @@ impl SslCtx {
     /// Build the Chrome-like QUIC context.
     #[cfg(test)]
     pub fn new_chrome(alpn: &[&[u8]], trust: &Trust) -> Result<Self, Error> {
-        Self::new_chrome_for_profile(alpn, trust, std::sync::Arc::new(crate::profile::chrome_stable().clone()))
+        Self::new_chrome_for_profile(
+            alpn,
+            trust,
+            std::sync::Arc::new(crate::profile::chrome_stable().clone()),
+        )
     }
 
     pub(crate) fn new_chrome_for_profile(
-        alpn: &[&[u8]], trust: &Trust,
+        alpn: &[&[u8]],
+        trust: &Trust,
         profile: std::sync::Arc<crate::profile::ChromeProfile>,
     ) -> Result<Self, Error> {
         aws_lc_sys::init();
@@ -68,14 +73,7 @@ impl SslCtx {
                 return Err(Error::Ssl("pin TLS 1.3 for QUIC"));
             }
 
-            // Chrome-visible shape.
-            //
-            // GREASE is deliberately OFF here. Chrome GREASEs its *TCP*
-            // ClientHello, but two independent captures of live Chrome 150 on
-            // QUIC (IP origin and hostname origin, see tests/chrome_live_ja4.rs)
-            // show no GREASE cipher, extension, or group. Enabling it would add
-            // values Chrome never sends — invisible to JA4, obvious to a
-            // byte-level classifier.
+            // Browser-observed TLS settings come from the profile.
             let quic = profile;
             aws_lc_sys::SSL_CTX_set_grease_enabled(
                 ctx.as_ptr(),
@@ -87,11 +85,7 @@ impl SslCtx {
             );
             ciphers::configure(ctx, profile)?;
             groups::configure(ctx, profile)?;
-            // The profile's `0x12e0` and TrustAnchorIDs `0xca34` are registered
-            // here. The vendored AWS-LC places them inside the outer
-            // permutation. QUIC signatures stay the profile list: GREASE is
-            // off, and the patch also refuses signature GREASE when a QUIC
-            // method is set.
+            // Registry AWS-LC appends custom extensions after its permuted native set.
             extensions::configure(ctx, profile)?;
 
             aws_lc_sys::SSL_CTX_set_verify(ctx.as_ptr(), aws_lc_sys::SSL_VERIFY_PEER, None);
@@ -118,9 +112,13 @@ impl SslCtx {
         self.ctx.as_ptr()
     }
 
-    pub(crate) fn profile(&self) -> &crate::profile::ChromeProfile { &self.profile }
+    pub(crate) fn profile(&self) -> &crate::profile::ChromeProfile {
+        &self.profile
+    }
 
-    pub(crate) fn owned_profile(&self) -> std::sync::Arc<crate::profile::ChromeProfile> { self.profile.clone() }
+    pub(crate) fn owned_profile(&self) -> std::sync::Arc<crate::profile::ChromeProfile> {
+        self.profile.clone()
+    }
 }
 
 impl Drop for SslCtx {

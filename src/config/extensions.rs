@@ -50,10 +50,8 @@ pub unsafe fn configure(
         return Err(Error::Ssl("set Chrome signature algorithms"));
     }
 
-    // Same measured bodies as enrolled TCP (`[[tls.opaque_extensions]]`).
-    // The vendored AWS-LC (third_party/aws-lc-sys) inserts custom extensions
-    // into the permuted built-ins. Registration order is still shuffled so a
-    // stack that appended them would not freeze which one comes first.
+    // Registry AWS-LC appends these after the built-in extension permutation.
+    // Registration order is randomized once per context, not once per connection.
     configure_opaque(ctx, &profile.tls.opaque_extensions)?;
 
     Ok(())
@@ -65,8 +63,7 @@ unsafe fn configure_opaque(
     ctx: NonNull<aws_lc_sys::SSL_CTX>,
     extensions: &[crate::profile::OpaqueExtension],
 ) -> Result<(), Error> {
-    let mut order: Vec<&crate::profile::OpaqueExtension> =
-        extensions.iter().collect();
+    let mut order: Vec<&crate::profile::OpaqueExtension> = extensions.iter().collect();
     shuffle(&mut order);
     for extension in order {
         let arg = (extension as *const crate::profile::OpaqueExtension)
@@ -172,9 +169,7 @@ mod tests {
             0x0403, 0x0804, 0x0401, 0x0503, 0x0805, 0x0501, 0x0806, 0x0601, 0x0201,
         ];
         assert_eq!(
-            crate::profile::chrome_stable()
-                .quic
-                .signature_algorithms,
+            crate::profile::chrome_stable().quic.signature_algorithms,
             CAPTURED
         );
     }

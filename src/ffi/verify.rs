@@ -2,7 +2,6 @@
 
 use std::ffi::c_uint;
 
-
 const ALERT_BAD_CERTIFICATE: u8 = 42;
 const ALERT_INTERNAL_ERROR: u8 = 80;
 
@@ -60,4 +59,3 @@ pub(crate) unsafe extern "C" fn verify_peer(
         }
     }
 }
-

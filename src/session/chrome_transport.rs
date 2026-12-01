@@ -1,26 +1,5 @@
-//! Chrome 157 transport parameters, written over the bytes quinn already encoded.
-//!
-//! quinn 0.11.18 always emits `active_connection_id_limit` 5 when connection
-//! IDs are in use and adds `grease_quic_bit` plus draft `min_ack_delay`.
-//! It has no field for
-//! `version_information` (0x11) or Google's connection-options tag (0x3128,
-//! `ORIGNOIP`). Those are the differences a live Chrome 157 Initial showed
-//! on 2026-11-08. The enrolled client rewrites only the bytes it hands to
-//! BoringSSL. The parameters removed here are ones Chrome does not send.
-//! A rustls QUIC client never reaches this code.
-//!
-//! The datagram limit is Chrome's 65536. Stock quinn-proto 0.11.18 stored the
-//! advertised value in a `u16` (`datagram_receive_buffer_size.min(u16::MAX)`),
-//! so it could not say 65536. Vendored quinn-proto encodes
-//! `min(buffer, 65536)`. The default receive buffer is 1_250_000, so the
-//! connection parameter and this rewrite both say 65536. This rewrite still
-//! writes 65536 when it reshapes the hello.
-//!
-//! `grease_quic_bit` (transport parameter `0x2ab2`) is stripped here and is
-//! also turned off on the enrolled `EndpointConfig`. The flag, not this
-//! rewrite, decides whether a later Initial, Handshake, or 1-RTT datagram
-//! with the fixed bit clear is dropped. Outgoing packets still clear that
-//! bit only when the peer sent `0x2ab2`.
+//! Data-driven browser transport parameters, applied before transcript hashing.
+//! The paired Quinn transport uses the same flow-control limits.
 
 use std::collections::BTreeSet;
 
@@ -38,8 +17,7 @@ const GOOGLE_INITIAL_RTT: u64 = 0x3127;
 const NOT_SENT_BY_QUINN: &[u64] = &[GOOGLE_INITIAL_RTT];
 const MIN_ACK_DELAY: u64 = 0xff04_de1b;
 
-/// Chrome's `max_datagram_frame_size`, also what vendored quinn-proto encodes
-/// when the receive buffer is at least this large.
+/// Captured browser datagram limit.
 #[cfg(test)]
 const CHROME_MAX_DATAGRAM: u64 = 65_536;
 const QUIC_VERSION_1: u32 = 0x0000_0001;
@@ -261,10 +239,8 @@ pub(crate) mod tests {
         out.push((id, varint_bytes(value)));
     }
 
-    /// A quinn block that still carries the old 65535 datagram clamp.
-    /// The rewrite lifts that value to 65536. Vendored quinn now stores 65536
-    /// itself; see `vendored_quinn_advertises_chrome_datagram_limit`.
-    pub(crate) fn quinn_enrolled_block() -> Vec<u8> {
+    /// Synthetic Quinn parameters, independently compared to captured bytes.
+    pub(crate) fn quinn_client_block() -> Vec<u8> {
         let mut params = Vec::new();
         push(&mut params, 0x01, 30_000);
         push(&mut params, 0x03, 1_472);
@@ -293,13 +269,13 @@ pub(crate) mod tests {
         alternate.quic.transport.initial_max_data = Some(8_388_608);
         let stable = parsed(
             &chrome_client_parameters_for_profile(
-                &quinn_enrolled_block(),
+                &quinn_client_block(),
                 crate::profile::chrome_stable(),
             )
             .expect("stable transport parameters"),
         );
         let selected = parsed(
-            &chrome_client_parameters_for_profile(&quinn_enrolled_block(), &alternate)
+            &chrome_client_parameters_for_profile(&quinn_client_block(), &alternate)
                 .expect("synthetic selected transport parameters"),
         );
         let data = |params: &[(u64, Vec<u8>)]| {
@@ -314,7 +290,7 @@ pub(crate) mod tests {
         let mut missing = crate::profile::chrome_stable().clone();
         missing.quic.transport.apply = false;
         assert!(
-            chrome_client_parameters_for_profile(&quinn_enrolled_block(), &missing).is_err(),
+            chrome_client_parameters_for_profile(&quinn_client_block(), &missing).is_err(),
             "a profile without a measured transport recipe shaped Chrome 157 bytes"
         );
     }
@@ -330,7 +306,7 @@ pub(crate) mod tests {
         alternate.quic.transport.retain_active_connection_id_limit = Some(true);
         alternate.quic.transport.retain_min_ack_delay = Some(true);
         alternate.quic.transport.retain_google_initial_rtt = Some(false);
-        let mut source = parsed(&quinn_enrolled_block());
+        let mut source = parsed(&quinn_client_block());
         source.push((GOOGLE_INITIAL_RTT, varint_bytes(2669)));
         let shaped = parsed(
             &chrome_client_parameters_for_profile(&encode(&source), &alternate)
@@ -357,14 +333,14 @@ pub(crate) mod tests {
 
     #[test]
     fn chrome_shape_drops_quinn_extras_and_adds_the_chrome_157_parameters() {
-        let shaped = chrome_client_parameters(&quinn_enrolled_block()).expect("valid parameters");
+        let shaped = chrome_client_parameters(&quinn_client_block()).expect("valid parameters");
         let params = parsed(&shaped);
         let ids: BTreeSet<u64> = params.iter().map(|(id, _)| *id).collect();
         for absent in [ACTIVE_CONNECTION_ID_LIMIT, GREASE_QUIC_BIT, MIN_ACK_DELAY] {
             assert!(!ids.contains(&absent), "{absent:#x} still present");
         }
         assert!(ids.contains(&0x0f));
-        let raw_ids: BTreeSet<u64> = parsed(&quinn_enrolled_block())
+        let raw_ids: BTreeSet<u64> = parsed(&quinn_client_block())
             .iter()
             .map(|(id, _)| *id)
             .collect();
@@ -374,7 +350,7 @@ pub(crate) mod tests {
                 "{absent:#x} is Chrome's fingerprint by presence; Quinn does not send it and this rewrite does not invent it"
             );
         }
-        let mut carried = parsed(&quinn_enrolled_block());
+        let mut carried = parsed(&quinn_client_block());
         carried.push((GOOGLE_INITIAL_RTT, varint_bytes(2_669)));
         let kept = parsed(&chrome_client_parameters(&encode(&carried)).expect("valid parameters"));
         assert!(
@@ -390,7 +366,7 @@ pub(crate) mod tests {
             Some(&[][..])
         );
         let nonmatching_source = encode(
-            &parse(&quinn_enrolled_block())
+            &parse(&quinn_client_block())
                 .expect("source block")
                 .into_iter()
                 .map(|(id, value)| {
@@ -445,12 +421,11 @@ pub(crate) mod tests {
     fn parameter_order_is_not_fixed() {
         let mut orders = BTreeSet::new();
         for _ in 0..24 {
-            let ids: Vec<u64> = parsed(
-                &chrome_client_parameters(&quinn_enrolled_block()).expect("valid parameters"),
-            )
-            .into_iter()
-            .map(|(id, _)| id)
-            .collect();
+            let ids: Vec<u64> =
+                parsed(&chrome_client_parameters(&quinn_client_block()).expect("valid parameters"))
+                    .into_iter()
+                    .map(|(id, _)| id)
+                    .collect();
             orders.insert(ids);
         }
         assert!(orders.len() > 1, "transport parameter order never changed");
@@ -458,7 +433,7 @@ pub(crate) mod tests {
 
     #[test]
     fn quinn_server_accepts_the_chrome_shaped_parameters() {
-        let shaped = chrome_client_parameters(&quinn_enrolled_block()).expect("valid parameters");
+        let shaped = chrome_client_parameters(&quinn_client_block()).expect("valid parameters");
         TransportParameters::read(Side::Server, &mut shaped.as_slice())
             .expect("server reads the Chrome-shaped client parameters");
     }

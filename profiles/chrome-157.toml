@@ -17,6 +17,9 @@ cert_compression = ["brotli"]
 alpn = ["h3"]
 
 [quic.transport]
+initial_mtu = 1250
+initial_rtt_ms = 100
+initial_destination_connection_id_length = 8
 apply = true
 initial_max_data = 15728640
 initial_max_stream_data = 6291456

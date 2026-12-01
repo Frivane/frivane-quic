@@ -12,4 +12,3 @@ pub trait PeerVerifier: Send + Sync {
     /// refusal returns the TLS alert to send.
     fn verify(&self, chain: &[&[u8]], server_name: &str) -> Result<(), u8>;
 }
-

@@ -62,12 +62,8 @@ impl BoringSession {
 
         let mut encoded = Vec::new();
         params.write(&mut encoded);
-        // Quinn does not emit Chrome's version_information or the Google
-        // connection-options tag, and it adds parameters Chrome does not send.
-        // Vendored quinn-proto already encodes a datagram limit of 65536 when
-        // the receive buffer allows it. Rewrite the bytes BoringSSL will put
-        // in this ClientHello. The connection's own parameter state stays
-        // quinn's.
+        // Shape browser transport parameters before the TLS transcript is hashed.
+        // Flow control is also installed on the paired Quinn transport configuration.
         encoded = crate::session::chrome_transport::chrome_client_parameters_for_profile(
             &encoded, profile,
         )
@@ -309,7 +305,7 @@ mod tests {
     fn params() -> TransportParameters {
         // Use a complete client block: the selected Chrome recipe requires
         // Quinn's source CID and retained parameters before SSL starts.
-        let encoded = crate::session::chrome_transport::tests::quinn_enrolled_block();
+        let encoded = crate::session::chrome_transport::tests::quinn_client_block();
         TransportParameters::read(Side::Server, &mut encoded.as_slice()).expect("decode parameters")
     }
 

@@ -2,7 +2,7 @@
 //!
 //! Kept out of [`crate::ffi`] and free of any BoringSSL types so the level
 //! bookkeeping — which drives when keys are handed to quinn — is unit-testable
-//! on any platform, with or without the `boring` feature.
+//! for QUIC TLS callbacks.
 
 /// A QUIC encryption level. The discriminants match BoringSSL's
 /// `ssl_encryption_level_t`.
@@ -20,6 +20,7 @@ pub const LEVELS: usize = 4;
 
 impl Level {
     /// Convert from BoringSSL's `ssl_encryption_level_t`.
+    #[cfg(test)]
     pub fn from_raw(raw: u32) -> Option<Self> {
         match raw {
             0 => Some(Level::Initial),
@@ -30,12 +31,13 @@ impl Level {
         }
     }
 
+    #[cfg(test)]
     pub fn as_raw(self) -> u32 {
         self as u32
     }
 
     /// Bindgen uses a signed C enum on Windows and an unsigned one on Unix.
-        pub(crate) fn from_native(raw: aws_lc_sys::ssl_encryption_level_t) -> Option<Self> {
+    pub(crate) fn from_native(raw: aws_lc_sys::ssl_encryption_level_t) -> Option<Self> {
         match raw {
             0 => Some(Self::Initial),
             1 => Some(Self::EarlyData),
@@ -45,7 +47,7 @@ impl Level {
         }
     }
 
-        pub(crate) fn as_native(self) -> aws_lc_sys::ssl_encryption_level_t {
+    pub(crate) fn as_native(self) -> aws_lc_sys::ssl_encryption_level_t {
         match self {
             Self::Initial => 0,
             Self::EarlyData => 1,

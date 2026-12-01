@@ -2,7 +2,6 @@
 name = "frivane-quic"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.88"
 license = "MIT OR Apache-2.0"
 description = "Data-driven Chrome-like QUIC ClientHello configuration for Quinn with AWS-LC"
 repository = "https://github.com/Frivane/frivane-quic"
@@ -20,7 +19,7 @@ bytes = "1"
 hex = "0.4"
 aes = "0.8"
 tracing = "0.1"
-zeroize = "1.7"
+zeroize = { version = "1.7", features = ["zeroize_derive"] }
 brotli = "8"
 chacha20 = "0.9"
 serde = { version = "1", features = ["derive"] }

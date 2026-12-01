@@ -72,6 +72,7 @@ impl SessionState {
     // --- pulled out by the quinn Session impl ------------------------------
 
     /// True if any level still has handshake bytes queued.
+    #[cfg(test)]
     pub fn has_pending_data(&self) -> bool {
         self.write_bufs.iter().any(|b| !b.is_empty())
     }
@@ -151,6 +152,7 @@ impl SessionState {
     }
 
     /// The highest level whose keys quinn already holds.
+    #[cfg(test)]
     pub fn emitted_level(&self) -> Level {
         self.emitted
     }
