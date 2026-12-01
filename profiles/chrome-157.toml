@@ -1,0 +1,43 @@
+# QUIC-only browser behavior; no application protocol policy.
+schema = 1
+measured_chrome = "157.0.8103.38"
+measured_on = "2026-11-06"
+
+[quic]
+grease = false
+permute_extensions = true
+ech_grease = true
+ocsp_stapling = false
+signed_cert_timestamps = false
+alps_new_codepoint = true
+tls13_ciphers = ["TLS_AES_128_GCM_SHA256", "TLS_AES_256_GCM_SHA384", "TLS_CHACHA20_POLY1305_SHA256"]
+groups = ["X25519MLKEM768", "X25519", "P-256", "P-384"]
+signature_algorithms = [1027, 2052, 1025, 1283, 2053, 1281, 2054, 1537, 513]
+cert_compression = ["brotli"]
+alpn = ["h3"]
+
+[quic.transport]
+apply = true
+initial_max_data = 15728640
+initial_max_stream_data = 6291456
+initial_max_streams_bidi = 100
+initial_max_streams_uni = 103
+max_idle_timeout_ms = 30000
+max_datagram_frame_size = 65536
+version_information = true
+version_information_grease = true
+google_connection_options = "ORIGNOIP"
+grease_quic_bit = false
+source_connection_id_length = 0
+retain_active_connection_id_limit = false
+retain_min_ack_delay = false
+retain_google_initial_rtt = true
+max_ack_delay_present = false
+
+[[tls.opaque_extensions]]
+id = 4832
+body = [0, 0]
+
+[[tls.opaque_extensions]]
+id = 51764
+body = [0, 184, 5, 130, 223, 19, 2, 1, 5, 130, 223, 19, 2, 6, 5, 130, 223, 19, 2, 13, 5, 130, 223, 19, 2, 14, 5, 130, 223, 19, 2, 15, 5, 130, 223, 19, 2, 18, 5, 130, 223, 19, 2, 19, 5, 130, 223, 19, 2, 20, 8, 131, 154, 100, 140, 155, 45, 1, 7, 8, 131, 154, 100, 140, 155, 45, 1, 8, 8, 131, 154, 100, 140, 155, 45, 1, 9, 8, 131, 154, 100, 140, 155, 45, 1, 10, 8, 131, 154, 100, 140, 155, 45, 1, 11, 8, 131, 154, 100, 140, 155, 45, 1, 12, 8, 131, 154, 100, 140, 155, 45, 1, 13, 8, 131, 154, 100, 140, 155, 45, 1, 18, 8, 131, 154, 100, 140, 155, 45, 1, 19, 4, 214, 121, 9, 1, 4, 214, 121, 9, 4, 4, 214, 121, 9, 5, 4, 214, 121, 9, 6, 4, 214, 121, 9, 7, 4, 214, 121, 9, 8, 4, 214, 121, 9, 10, 4, 214, 121, 9, 11, 4, 214, 121, 9, 12, 4, 214, 121, 9, 13, 4, 214, 121, 9, 15]

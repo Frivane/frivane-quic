@@ -1,0 +1,37 @@
+[package]
+name = "frivane-quic"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+description = "Data-driven Chrome-like QUIC ClientHello configuration for Quinn with AWS-LC"
+repository = "https://github.com/Frivane/frivane-quic"
+readme = "README.md"
+keywords = ["quic", "quinn", "tls", "clienthello"]
+categories = ["network-programming", "cryptography"]
+include = ["src/**", "profiles/**", "tests/**", "examples/**", "README.md", "LICENSE-*", "NOTICE", "THIRD-PARTY-NOTICES.md", "licenses/**", "Cargo.toml", "Cargo.lock"]
+
+[dependencies]
+quinn = { version = "=0.11.9", default-features = false, features = ["runtime-tokio"] }
+quinn-proto = { version = "=0.11.19", default-features = false, features = ["rustls-ring"] }
+aws-lc-sys = { version = "=0.44.0", features = ["ssl"] }
+ring = "0.17"
+bytes = "1"
+hex = "0.4"
+aes = "0.8"
+tracing = "0.1"
+zeroize = "1.7"
+brotli = "8"
+chacha20 = "0.9"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[target.'cfg(windows)'.dependencies]
+rustls-native-certs = "0.8"
+rustls-pki-types = { version = "1", features = ["std"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+rcgen = "0.13"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+tempfile = "3"
