@@ -1,7 +1,5 @@
 //! The `Trust::Verifier` certificate callback and client identity loading.
 
-use std::ffi::c_uint;
-
 const ALERT_BAD_CERTIFICATE: u8 = 42;
 const ALERT_INTERNAL_ERROR: u8 = 80;
 
@@ -11,7 +9,7 @@ const ALERT_INTERNAL_ERROR: u8 = 80;
 pub(crate) unsafe extern "C" fn verify_peer(
     ssl: *mut aws_lc_sys::SSL,
     out_alert: *mut u8,
-) -> c_uint {
+) -> aws_lc_sys::ssl_verify_result_t {
     let invalid = aws_lc_sys::ssl_verify_result_t_ssl_verify_invalid;
     // SAFETY: AWS-LC calls this hook on a live `ssl` from inside an SSL call
     // made by the holder of the owning `Ssl`. The verifier is cloned out, so
