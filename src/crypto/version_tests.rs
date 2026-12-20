@@ -79,16 +79,19 @@ fn quic_v2_rfc9369_client_initial() {
     let cid = hex::decode("8394c8f03e515708").unwrap();
     let keys = keys::initial_keys_for_version(&cid, quinn_proto::Side::Server, Version::V2);
     let mut packet = hex::decode("d36b3343cf088394c8f03e5157080000449e00000002").unwrap();
-    packet.extend_from_slice(&hex::decode(concat!(
-"060040f1010000ed0303ebf8fa56f12939b9584a3896472ec40bb863cfd3e868",
-"04fe3a47f06a2b69484c00000413011302010000c000000010000e00000b6578",
-"616d706c652e636f6dff01000100000a00080006001d00170018001000070005",
-"04616c706e000500050100000000003300260024001d00209370b2c9caa47fba",
-"baf4559fedba753de171fa71f50f1ce15d43e994ec74d748002b000302030400",
-"0d0010000e0403050306030203080408050806002d00020101001c0002400100",
-"3900320408ffffffffffffffff05048000ffff07048000ffff08011001048000",
-"75300901100f088394c8f03e51570806048000ffff",
-)).unwrap());
+    packet.extend_from_slice(
+        &hex::decode(concat!(
+            "060040f1010000ed0303ebf8fa56f12939b9584a3896472ec40bb863cfd3e868",
+            "04fe3a47f06a2b69484c00000413011302010000c000000010000e00000b6578",
+            "616d706c652e636f6dff01000100000a00080006001d00170018001000070005",
+            "04616c706e000500050100000000003300260024001d00209370b2c9caa47fba",
+            "baf4559fedba753de171fa71f50f1ce15d43e994ec74d748002b000302030400",
+            "0d0010000e0403050306030203080408050806002d00020101001c0002400100",
+            "3900320408ffffffffffffffff05048000ffff07048000ffff08011001048000",
+            "75300901100f088394c8f03e51570806048000ffff",
+        ))
+        .unwrap(),
+    );
     packet.resize(1200, 0);
     keys.packet.remote.encrypt(2, &mut packet, 22);
     keys.header.remote.encrypt(18, &mut packet);
@@ -96,4 +99,3 @@ fn quic_v2_rfc9369_client_initial() {
     let expected: String = expected.split_whitespace().collect();
     assert_eq!(packet, hex::decode(expected).unwrap());
 }
-

@@ -258,7 +258,6 @@ fn decode_client_initial_span(datagram: &[u8]) -> Result<(InitialPacket, usize),
         return Err(Error::Crypto("datagram too short"));
     }
 
-
     let mut pos = 1;
     let version = u32::from_be_bytes([
         datagram[pos],
@@ -307,8 +306,13 @@ fn decode_client_initial_span(datagram: &[u8]) -> Result<(InitialPacket, usize),
     }
 
     // Undo header protection with the client Initial keys derived from the DCID.
-    let selected = crate::Version::try_from(version).map_err(|_| Error::Crypto("unknown version"))?;
-    let initial_type = if selected == crate::Version::V1 { 0xc0 } else { 0xd0 };
+    let selected =
+        crate::Version::try_from(version).map_err(|_| Error::Crypto("unknown version"))?;
+    let initial_type = if selected == crate::Version::V1 {
+        0xc0
+    } else {
+        0xd0
+    };
     if datagram[0] & 0xf0 != initial_type {
         return Err(Error::Crypto("not an Initial"));
     }

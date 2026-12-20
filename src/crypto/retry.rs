@@ -33,10 +33,9 @@ pub fn integrity_tag_for_version(
 ) -> [u8; TAG_LEN] {
     let (retry_key, retry_nonce) = match version {
         super::version::Version::V1 => (RETRY_KEY_V1, RETRY_NONCE_V1),
-        super::version::Version::V2 => (
-            super::version::RETRY_KEY_V2,
-            super::version::RETRY_NONCE_V2,
-        ),
+        super::version::Version::V2 => {
+            (super::version::RETRY_KEY_V2, super::version::RETRY_NONCE_V2)
+        }
     };
     // Retry Pseudo-Packet = ODCID Len (1 byte) || ODCID || Retry packet w/o tag
     let mut pseudo = Vec::with_capacity(1 + orig_dst_cid.len() + retry_without_tag.len());

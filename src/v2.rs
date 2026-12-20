@@ -28,8 +28,8 @@ fn packet_len(packet: &[u8], ty: u8) -> Option<usize> {
     }
     if ty == 0x10 {
         let (n, start) = crate::session::chrome_transport::take_varint(remaining, 0)?;
-    remaining = &remaining[start..];
-    let n = usize::try_from(n).ok()?;
+        remaining = &remaining[start..];
+        let n = usize::try_from(n).ok()?;
         remaining = remaining.get(n..)?;
     }
     let (n, start) = crate::session::chrome_transport::take_varint(remaining, 0)?;
@@ -115,7 +115,12 @@ impl PacketKey for WireKey {
         self.0.encrypt(number, buf, header_len);
     }
 
-    fn decrypt(&self, number: u64, header: &[u8], payload: &mut BytesMut) -> Result<(), CryptoError> {
+    fn decrypt(
+        &self,
+        number: u64,
+        header: &[u8],
+        payload: &mut BytesMut,
+    ) -> Result<(), CryptoError> {
         if header[0] & 0x80 == 0 {
             return self.0.decrypt(number, header, payload);
         }
@@ -124,9 +129,15 @@ impl PacketKey for WireKey {
         self.0.decrypt(number, &wire, payload)
     }
 
-    fn tag_len(&self) -> usize { self.0.tag_len() }
-    fn confidentiality_limit(&self) -> u64 { self.0.confidentiality_limit() }
-    fn integrity_limit(&self) -> u64 { self.0.integrity_limit() }
+    fn tag_len(&self) -> usize {
+        self.0.tag_len()
+    }
+    fn confidentiality_limit(&self) -> u64 {
+        self.0.confidentiality_limit()
+    }
+    fn integrity_limit(&self) -> u64 {
+        self.0.integrity_limit()
+    }
 }
 
 pub(crate) fn adapt(mut keys: Keys, version: Version) -> Keys {
@@ -163,9 +174,13 @@ mod tests {
 
     #[test]
     fn coalesced_types_and_short_tail() {
-        let mut bytes = hex::decode("d06b3343cf00000001ffe06b3343cf000001eef06b3343cf000001aa401234").unwrap();
+        let mut bytes =
+            hex::decode("d06b3343cf00000001ffe06b3343cf000001eef06b3343cf000001aa401234").unwrap();
         normalize(&mut bytes).unwrap();
-        assert_eq!(hex::encode(bytes), "c06b3343cf00000001ffd06b3343cf000001eee06b3343cf000001aa401234");
+        assert_eq!(
+            hex::encode(bytes),
+            "c06b3343cf00000001ffd06b3343cf000001eee06b3343cf000001aa401234"
+        );
         let mut retry = hex::decode("cf6b3343cf0000aa").unwrap();
         normalize(&mut retry).unwrap();
         assert_eq!(retry[0], 0xff);
@@ -181,21 +196,32 @@ mod tests {
     fn parser_translation_preserves_authenticated_bytes() {
         let cid = hex::decode("8394c8f03e515708").unwrap();
         let server = initial_keys_for_version(&cid, Side::Server, Version::V2);
-        let client = adapt(initial_keys_for_version(&cid, Side::Client, Version::V2), Version::V2);
+        let client = adapt(
+            initial_keys_for_version(&cid, Side::Client, Version::V2),
+            Version::V2,
+        );
         let mut packet = hex::decode("d06b3343cf0000001501").unwrap();
         packet.extend_from_slice(b"test");
-        packet.extend_from_slice(&[0;16]);
+        packet.extend_from_slice(&[0; 16]);
         server.packet.local.encrypt(1, &mut packet, 10);
         server.header.local.encrypt(9, &mut packet);
         normalize(&mut packet).unwrap();
         client.header.remote.decrypt(9, &mut packet);
         assert_eq!(packet[0], 0xc0);
         let mut body = BytesMut::from(&packet[10..]);
-        client.packet.remote.decrypt(1, &packet[..10], &mut body).unwrap();
+        client
+            .packet
+            .remote
+            .decrypt(1, &packet[..10], &mut body)
+            .unwrap();
         assert_eq!(&body[..], b"test");
         packet[0] ^= 0x10;
         let mut body = BytesMut::from(&packet[10..]);
-        assert!(client.packet.remote.decrypt(1, &packet[..10], &mut body).is_err());
+        assert!(client
+            .packet
+            .remote
+            .decrypt(1, &packet[..10], &mut body)
+            .is_err());
     }
 
     #[test]

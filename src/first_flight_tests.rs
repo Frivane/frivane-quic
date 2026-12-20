@@ -452,7 +452,8 @@ fn parsed_profile_changes_the_actual_client_hello() {
         "[\"TLS_AES_128_GCM_SHA256\", \"TLS_AES_256_GCM_SHA384\", \"TLS_CHACHA20_POLY1305_SHA256\"]",
         "[\"TLS_AES_256_GCM_SHA384\", \"TLS_AES_128_GCM_SHA256\", \"TLS_CHACHA20_POLY1305_SHA256\"]");
     let profile = crate::Profile::from_toml(&text).unwrap();
-    let cfg = Arc::new(ChromeQuicClientConfig::new(&profile, Trust::System, crate::Version::V1).unwrap());
+    let cfg =
+        Arc::new(ChromeQuicClientConfig::new(&profile, Trust::System, crate::Version::V1).unwrap());
     let mut sess = cfg
         .start_session(1, "example.invalid", &client_parameters())
         .unwrap();
@@ -484,7 +485,9 @@ async fn check_endpoint(version: crate::Version) {
     listener
         .set_read_timeout(Some(std::time::Duration::from_secs(3)))
         .unwrap();
-    let config = crate::ClientConfig::with_version(crate::Profile::chrome(), Trust::System, version).unwrap();
+    let config =
+        crate::ClientConfig::with_version(crate::Profile::chrome(), Trust::System, version)
+            .unwrap();
     let endpoint = config
         .endpoint(SocketAddr::from((Ipv4Addr::LOCALHOST, 0)))
         .unwrap();
@@ -517,7 +520,10 @@ async fn check_endpoint(version: crate::Version) {
     let parameters = transport_parameters(transport);
     assert_eq!(non_grease(&parameters)[&0x04], [0x80, 0xf0, 0, 0]);
     if version == crate::Version::V2 {
-        assert_eq!(non_grease(&parameters)[&0x11], version.wire().to_be_bytes().repeat(2));
+        assert_eq!(
+            non_grease(&parameters)[&0x11],
+            version.wire().to_be_bytes().repeat(2)
+        );
     }
     endpoint.close(0u32.into(), b"");
     drop(attempt);

@@ -28,7 +28,8 @@ impl ClientConfig {
         if version == Version::V2 && profile.0.quic.transport.version_information != Some(true) {
             return Err(Error::Profile("QUIC v2 requires version information"));
         }
-        let crypto = crate::session::client_config::ChromeQuicClientConfig::new(&profile, trust, version)?;
+        let crypto =
+            crate::session::client_config::ChromeQuicClientConfig::new(&profile, trust, version)?;
         let recipe = &profile.0.quic.transport;
         let mut transport = quinn::TransportConfig::default();
         let var = |v: Option<u64>| {
@@ -69,12 +70,19 @@ impl ClientConfig {
         });
         endpoint.supported_versions(vec![version.wire()]);
         endpoint.grease_quic_bit(false);
-        Ok(Self { version, endpoint, client })
+        Ok(Self {
+            version,
+            endpoint,
+            client,
+        })
     }
 
     /// Wrap a custom socket exactly once to parse v2 long headers. A no-op on v1.
     /// Also apply this when replacing the socket on a v2 endpoint.
-    pub fn adapt_socket(&self, socket: Arc<dyn quinn::AsyncUdpSocket>) -> Arc<dyn quinn::AsyncUdpSocket> {
+    pub fn adapt_socket(
+        &self,
+        socket: Arc<dyn quinn::AsyncUdpSocket>,
+    ) -> Arc<dyn quinn::AsyncUdpSocket> {
         match self.version {
             Version::V1 => socket,
             Version::V2 => Arc::new(crate::v2::Socket(socket)),

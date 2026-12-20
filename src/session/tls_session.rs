@@ -106,7 +106,10 @@ impl BoringSession {
 
 impl Session for BoringSession {
     fn initial_keys(&self, dst_cid: &ConnectionId, side: Side) -> Keys {
-        crate::v2::adapt(keys::initial_keys_for_version(dst_cid, side, self.version), self.version)
+        crate::v2::adapt(
+            keys::initial_keys_for_version(dst_cid, side, self.version),
+            self.version,
+        )
     }
 
     fn handshake_data(&self) -> Option<Box<dyn Any>> {
@@ -208,7 +211,9 @@ impl Session for BoringSession {
         }
         ssl.with_state(|state| {
             state.take_handshake_data(buf);
-            state.take_next_keys().map(|keys| crate::v2::adapt(keys, self.version))
+            state
+                .take_next_keys()
+                .map(|keys| crate::v2::adapt(keys, self.version))
         })
     }
 
@@ -222,7 +227,9 @@ impl Session for BoringSession {
     fn is_valid_retry(&self, orig_dst_cid: &ConnectionId, header: &[u8], payload: &[u8]) -> bool {
         let mut wire = header.to_vec();
         if self.version == crate::Version::V2 {
-            let Some(first) = wire.first_mut() else { return false; };
+            let Some(first) = wire.first_mut() else {
+                return false;
+            };
             *first = crate::v2::wire_type(*first);
         }
         retry::is_valid_for_version(orig_dst_cid, &wire, payload, self.version)
