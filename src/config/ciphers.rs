@@ -19,6 +19,11 @@ pub unsafe fn configure(
     if aws_lc_sys::SSL_CTX_set_ciphersuites(ctx.as_ptr(), suites.as_ptr()) != 1 {
         return Err(Error::Ssl("set Chrome TLS 1.3 cipher suites"));
     }
+    // Keep GREASE ECH consistent with the bundled AES-first cipher order.
+    extern "C" {
+        fn frivane_quic_prefer_aes(ctx: *mut aws_lc_sys::SSL_CTX);
+    }
+    frivane_quic_prefer_aes(ctx.as_ptr());
     Ok(())
 }
 

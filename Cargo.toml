@@ -8,7 +8,10 @@ repository = "https://github.com/Frivane/frivane-quic"
 readme = "README.md"
 keywords = ["quic", "quinn", "tls", "clienthello"]
 categories = ["network-programming", "cryptography"]
-include = ["src/**", "profiles/**", "tests/**", "examples/**", "README.md", "LICENSE-*", "NOTICE", "THIRD-PARTY-NOTICES.md", "licenses/**", "Cargo.toml", "Cargo.lock"]
+include = ["build.rs", "src/**", "profiles/**", "tests/**", "examples/**", "README.md", "LICENSE-*", "NOTICE", "THIRD-PARTY-NOTICES.md", "licenses/**", "Cargo.toml", "Cargo.lock"]
+
+[build-dependencies]
+cc = "1"
 
 [dependencies]
 quinn = { version = "=0.11.9", default-features = false, features = ["runtime-tokio"] }

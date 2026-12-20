@@ -299,6 +299,7 @@ dependencies = [
  "aws-lc-sys",
  "brotli",
  "bytes",
+ "cc",
  "chacha20 0.9.1",
  "hex",
  "quinn",

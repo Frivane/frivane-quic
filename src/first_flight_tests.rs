@@ -510,3 +510,6 @@ async fn endpoint_udp_initial_decrypts_to_the_profiled_hello() {
     endpoint.close(0u32.into(), b"");
     drop(attempt);
 }
+
+#[path = "no_aes_tests.rs"]
+mod no_aes;
