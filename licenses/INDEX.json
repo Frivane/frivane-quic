@@ -1015,7 +1015,7 @@
   },
   {
     "name": "pin-project-lite",
-    "version": "0.2.18",
+    "version": "0.2.19",
     "license": "Apache-2.0 OR MIT",
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "files": [
@@ -1028,7 +1028,7 @@
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ],
-    "archive_sha256": "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+    "archive_sha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
   },
   {
     "name": "pkg-config",
@@ -1527,7 +1527,7 @@
   },
   {
     "name": "serde",
-    "version": "1.0.229",
+    "version": "1.0.228",
     "license": "MIT OR Apache-2.0",
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "files": [
@@ -1540,11 +1540,11 @@
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ],
-    "archive_sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+    "archive_sha256": "9a8e94ea7f378bd32cbbd37198a4a91436180c5bb472411e48b5ec2e2124ae9e"
   },
   {
     "name": "serde_core",
-    "version": "1.0.229",
+    "version": "1.0.228",
     "license": "MIT OR Apache-2.0",
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "files": [
@@ -1557,11 +1557,11 @@
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ],
-    "archive_sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+    "archive_sha256": "41d385c7d4ca58e59fc732af25c3983b67ac852c1a25000afe1175de458b67ad"
   },
   {
     "name": "serde_derive",
-    "version": "1.0.229",
+    "version": "1.0.228",
     "license": "MIT OR Apache-2.0",
     "source": "registry+https://github.com/rust-lang/crates.io-index",
     "files": [
@@ -1574,7 +1574,7 @@
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
     ],
-    "archive_sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+    "archive_sha256": "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
   },
   {
     "name": "serde_spanned",

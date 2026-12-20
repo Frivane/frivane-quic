@@ -69,7 +69,7 @@ For alloc-stdlib, its omitted license is taken from the repository root at the e
 | once_cell | 1.21.4 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/once_cell-1.21.4/LICENSE-APACHE), [LICENSE-MIT](licenses/once_cell-1.21.4/LICENSE-MIT) |
 | openssl-probe | 0.2.2 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/openssl-probe-0.2.2/LICENSE-APACHE), [LICENSE-MIT](licenses/openssl-probe-0.2.2/LICENSE-MIT) |
 | pem | 3.0.6 | MIT | [LICENSE.md](licenses/pem-3.0.6/LICENSE.md) |
-| pin-project-lite | 0.2.18 | Apache-2.0 OR MIT | [LICENSE-APACHE](licenses/pin-project-lite-0.2.18/LICENSE-APACHE), [LICENSE-MIT](licenses/pin-project-lite-0.2.18/LICENSE-MIT) |
+| pin-project-lite | 0.2.19 | Apache-2.0 OR MIT | [LICENSE-APACHE](licenses/pin-project-lite-0.2.19/LICENSE-APACHE), [LICENSE-MIT](licenses/pin-project-lite-0.2.19/LICENSE-MIT) |
 | pkg-config | 0.3.34 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/pkg-config-0.3.34/LICENSE-APACHE), [LICENSE-MIT](licenses/pkg-config-0.3.34/LICENSE-MIT) |
 | powerfmt | 0.2.1 | MIT OR Apache-2.0 | [LICENSE-Apache](licenses/powerfmt-0.2.1/LICENSE-Apache), [LICENSE-MIT](licenses/powerfmt-0.2.1/LICENSE-MIT) |
 | prettyplease | 0.2.37 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/prettyplease-0.2.37/LICENSE-APACHE), [LICENSE-MIT](licenses/prettyplease-0.2.37/LICENSE-MIT) |
@@ -97,9 +97,9 @@ For alloc-stdlib, its omitted license is taken from the repository root at the e
 | schannel | 0.1.30 | MIT | [LICENSE.md](licenses/schannel-0.1.30/LICENSE.md) |
 | security-framework | 3.7.0 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/security-framework-3.7.0/LICENSE-APACHE), [LICENSE-MIT](licenses/security-framework-3.7.0/LICENSE-MIT) |
 | security-framework-sys | 2.17.0 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/security-framework-sys-2.17.0/LICENSE-APACHE), [LICENSE-MIT](licenses/security-framework-sys-2.17.0/LICENSE-MIT) |
-| serde | 1.0.229 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/serde-1.0.229/LICENSE-APACHE), [LICENSE-MIT](licenses/serde-1.0.229/LICENSE-MIT) |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/serde_core-1.0.229/LICENSE-APACHE), [LICENSE-MIT](licenses/serde_core-1.0.229/LICENSE-MIT) |
-| serde_derive | 1.0.229 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/serde_derive-1.0.229/LICENSE-APACHE), [LICENSE-MIT](licenses/serde_derive-1.0.229/LICENSE-MIT) |
+| serde | 1.0.228 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/serde-1.0.228/LICENSE-APACHE), [LICENSE-MIT](licenses/serde-1.0.228/LICENSE-MIT) |
+| serde_core | 1.0.228 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/serde_core-1.0.228/LICENSE-APACHE), [LICENSE-MIT](licenses/serde_core-1.0.228/LICENSE-MIT) |
+| serde_derive | 1.0.228 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/serde_derive-1.0.228/LICENSE-APACHE), [LICENSE-MIT](licenses/serde_derive-1.0.228/LICENSE-MIT) |
 | serde_spanned | 0.6.9 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/serde_spanned-0.6.9/LICENSE-APACHE), [LICENSE-MIT](licenses/serde_spanned-0.6.9/LICENSE-MIT) |
 | shlex | 1.3.0 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/shlex-1.3.0/LICENSE-APACHE), [LICENSE-MIT](licenses/shlex-1.3.0/LICENSE-MIT) |
 | shlex | 2.0.1 | MIT OR Apache-2.0 | [LICENSE-APACHE](licenses/shlex-2.0.1/LICENSE-APACHE), [LICENSE-MIT](licenses/shlex-2.0.1/LICENSE-MIT) |
