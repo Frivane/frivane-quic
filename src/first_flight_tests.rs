@@ -531,3 +531,6 @@ async fn check_endpoint(version: crate::Version) {
 
 #[path = "no_aes_tests.rs"]
 mod no_aes;
+
+#[path = "v2_handshake_tests.rs"]
+mod v2_handshake;
