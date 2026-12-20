@@ -5,6 +5,7 @@
 //! `state_cell` owns it for the callbacks and is tested without BoringSSL too.
 //! The TLS backend is always enabled.
 
+mod quic_v2;
 pub mod state;
 pub(crate) mod state_cell;
 

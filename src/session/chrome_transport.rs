@@ -151,7 +151,7 @@ fn grease_version() -> u32 {
     (value & 0xf0f0_f0f0) | 0x0a0a_0a0a
 }
 
-fn parse(input: &[u8]) -> Option<Vec<(u64, Vec<u8>)>> {
+pub(crate) fn parse(input: &[u8]) -> Option<Vec<(u64, Vec<u8>)>> {
     let mut offset = 0usize;
     let mut out = Vec::new();
     let mut seen = BTreeSet::new();
@@ -168,7 +168,7 @@ fn parse(input: &[u8]) -> Option<Vec<(u64, Vec<u8>)>> {
     Some(out)
 }
 
-fn encode(params: &[(u64, Vec<u8>)]) -> Vec<u8> {
+pub(crate) fn encode(params: &[(u64, Vec<u8>)]) -> Vec<u8> {
     let mut out = Vec::new();
     for (id, value) in params {
         put_varint(&mut out, *id);
@@ -196,7 +196,7 @@ fn put_varint(out: &mut Vec<u8>, value: u64) {
     }
 }
 
-fn take_varint(input: &[u8], offset: usize) -> Option<(u64, usize)> {
+pub(crate) fn take_varint(input: &[u8], offset: usize) -> Option<(u64, usize)> {
     let first = *input.get(offset)?;
     let len = 1usize << (first >> 6);
     let bytes = input.get(offset..offset + len)?;

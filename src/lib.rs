@@ -14,9 +14,11 @@ mod fingerprint;
 mod level;
 mod profile;
 mod session;
+mod v2;
 mod verify;
 
 pub use client::ClientConfig;
+pub use crypto::version::Version;
 pub use config::ctx::Trust;
 pub use error::Error;
 pub use profile::Profile;

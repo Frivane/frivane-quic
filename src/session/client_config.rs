@@ -9,11 +9,12 @@ use std::sync::Arc;
 
 pub(crate) struct ChromeQuicClientConfig {
     ctx: SslCtx,
+    version: crate::Version,
     alpn: Vec<Vec<u8>>,
     verifier: Option<Arc<dyn crate::verify::PeerVerifier>>,
 }
 impl ChromeQuicClientConfig {
-    pub fn new(profile: &Profile, trust: Trust) -> Result<Self, Error> {
+    pub fn new(profile: &Profile, trust: Trust, version: crate::Version) -> Result<Self, Error> {
         let alpn = profile.0.quic.alpn_wire();
         let refs: Vec<&[u8]> = alpn.iter().map(Vec::as_slice).collect();
         let ctx = SslCtx::new_chrome_for_profile(&refs, &trust, profile.0.clone())?;
@@ -23,6 +24,7 @@ impl ChromeQuicClientConfig {
         };
         Ok(Self {
             ctx,
+            version,
             alpn,
             verifier,
         })
@@ -35,7 +37,7 @@ impl ClientConfig for ChromeQuicClientConfig {
         server_name: &str,
         params: &TransportParameters,
     ) -> Result<Box<dyn Session>, ConnectError> {
-        if version != 1 {
+        if version != self.version.wire() {
             return Err(ConnectError::UnsupportedVersion);
         }
         BoringSession::new_client(
@@ -43,7 +45,7 @@ impl ClientConfig for ChromeQuicClientConfig {
             server_name,
             &self.alpn,
             params,
-            true,
+            self.version,
             None,
             self.verifier.clone(),
         )

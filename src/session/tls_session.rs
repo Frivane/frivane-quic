@@ -30,6 +30,7 @@ pub struct BoringSession {
     ssl: Mutex<Ssl>,
     server_name: Option<String>,
     side: Side,
+    version: crate::Version,
     /// Set once `handshake_data` has been reported to quinn.
     handshake_data_reported: bool,
     ech_required: bool,
@@ -43,16 +44,17 @@ impl BoringSession {
         server_name: &str,
         alpn: &[Vec<u8>],
         params: &TransportParameters,
-        send_sni: bool,
+        version: crate::Version,
         ech_config_list: Option<&[u8]>,
         verifier: Option<std::sync::Arc<dyn crate::verify::PeerVerifier>>,
     ) -> Result<Self, crate::Error> {
         let profile = ctx.profile();
         let mut state = SessionState::new();
+        state.version = version;
         state.peer_verifier = verifier.map(|verifier| (verifier, server_name.to_string()));
         let mut ssl = Ssl::new_client(ctx, state, ech_config_list, profile)?;
 
-        ssl.set_server_name(server_name, send_sni)?;
+        ssl.set_server_name(server_name, true)?;
         // Chrome negotiates ALPS for HTTP/3.
         if profile.quic.alps_new_codepoint {
             if let Some(h3) = alpn.iter().find(|p| p.as_slice() == b"h3") {
@@ -68,12 +70,16 @@ impl BoringSession {
             &encoded, profile,
         )
         .map_err(crate::Error::Ssl)?;
+        if version == crate::Version::V2 {
+            encoded = super::quic_v2::transport_parameters(&encoded)?;
+        }
         ssl.set_transport_params(&encoded)?;
 
         Ok(BoringSession {
             ssl: Mutex::new(ssl),
             server_name: Some(server_name.to_string()),
             side: Side::Client,
+            version,
             handshake_data_reported: false,
             ech_required: ech_config_list.is_some(),
         })
@@ -100,7 +106,7 @@ impl BoringSession {
 
 impl Session for BoringSession {
     fn initial_keys(&self, dst_cid: &ConnectionId, side: Side) -> Keys {
-        keys::initial_keys(dst_cid, side)
+        crate::v2::adapt(keys::initial_keys_for_version(dst_cid, side, self.version), self.version)
     }
 
     fn handshake_data(&self) -> Option<Box<dyn Any>> {
@@ -180,6 +186,7 @@ impl Session for BoringSession {
         {
             None => Ok(None),
             Some(raw) => {
+                crate::v2::validate_peer(&raw, self.version)?;
                 let mut cursor = std::io::Cursor::new(raw);
                 TransportParameters::read(self.side, &mut cursor)
                     .map(Some)
@@ -201,7 +208,7 @@ impl Session for BoringSession {
         }
         ssl.with_state(|state| {
             state.take_handshake_data(buf);
-            state.take_next_keys()
+            state.take_next_keys().map(|keys| crate::v2::adapt(keys, self.version))
         })
     }
 
@@ -213,7 +220,12 @@ impl Session for BoringSession {
     }
 
     fn is_valid_retry(&self, orig_dst_cid: &ConnectionId, header: &[u8], payload: &[u8]) -> bool {
-        retry::is_valid(orig_dst_cid, header, payload)
+        let mut wire = header.to_vec();
+        if self.version == crate::Version::V2 {
+            let Some(first) = wire.first_mut() else { return false; };
+            *first = crate::v2::wire_type(*first);
+        }
+        retry::is_valid_for_version(orig_dst_cid, &wire, payload, self.version)
     }
 
     fn export_keying_material(
@@ -315,7 +327,7 @@ mod tests {
             "probe.invalid",
             &[b"h3".to_vec()],
             &params(),
-            true,
+            crate::Version::V1,
             None,
             verifier,
         )

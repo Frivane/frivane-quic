@@ -11,7 +11,7 @@ use quinn_proto::transport_parameters::TransportParameters;
 /// Drive a fresh session and return its first-flight CRYPTO bytes.
 fn client_hello_bytes(server_name: &str) -> Vec<u8> {
     let config = Arc::new(
-        ChromeQuicClientConfig::new(&crate::Profile::chrome(), Trust::System)
+        ChromeQuicClientConfig::new(&crate::Profile::chrome(), Trust::System, crate::Version::V1)
             .expect("build Chrome QUIC client config"),
     );
     // `TransportParameters::default()` is crate-private, so decode the block
@@ -315,7 +315,7 @@ fn quic_transport_parameters_follow_chrome_157() {
 #[test]
 fn a_block_without_chrome_157_source_cid_is_refused_before_the_hello() {
     let config = Arc::new(
-        ChromeQuicClientConfig::new(&crate::Profile::chrome(), Trust::System)
+        ChromeQuicClientConfig::new(&crate::Profile::chrome(), Trust::System, crate::Version::V1)
             .expect("build Chrome QUIC client config"),
     );
     let missing: &[u8] = &[0x04, 0x02, 0x43, 0xe8];
@@ -452,7 +452,7 @@ fn parsed_profile_changes_the_actual_client_hello() {
         "[\"TLS_AES_128_GCM_SHA256\", \"TLS_AES_256_GCM_SHA384\", \"TLS_CHACHA20_POLY1305_SHA256\"]",
         "[\"TLS_AES_256_GCM_SHA384\", \"TLS_AES_128_GCM_SHA256\", \"TLS_CHACHA20_POLY1305_SHA256\"]");
     let profile = crate::Profile::from_toml(&text).unwrap();
-    let cfg = Arc::new(ChromeQuicClientConfig::new(&profile, Trust::System).unwrap());
+    let cfg = Arc::new(ChromeQuicClientConfig::new(&profile, Trust::System, crate::Version::V1).unwrap());
     let mut sess = cfg
         .start_session(1, "example.invalid", &client_parameters())
         .unwrap();
@@ -469,13 +469,22 @@ fn parsed_profile_changes_the_actual_client_hello() {
 /// Exercise the actual endpoint path, including zero source CID and QUIC v1 keys.
 #[tokio::test]
 async fn endpoint_udp_initial_decrypts_to_the_profiled_hello() {
+    check_endpoint(crate::Version::V1).await;
+}
+
+#[tokio::test]
+async fn v2_endpoint_uses_v2_initial_and_version_information() {
+    check_endpoint(crate::Version::V2).await;
+}
+
+async fn check_endpoint(version: crate::Version) {
     use crate::fingerprint::initial_packet::{decode_client_initial, CryptoStream};
     use std::net::{Ipv4Addr, SocketAddr};
     let listener = std::net::UdpSocket::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, 0))).unwrap();
     listener
         .set_read_timeout(Some(std::time::Duration::from_secs(3)))
         .unwrap();
-    let config = crate::ClientConfig::new(crate::Profile::chrome(), Trust::System).unwrap();
+    let config = crate::ClientConfig::with_version(crate::Profile::chrome(), Trust::System, version).unwrap();
     let endpoint = config
         .endpoint(SocketAddr::from((Ipv4Addr::LOCALHOST, 0)))
         .unwrap();
@@ -488,7 +497,7 @@ async fn endpoint_udp_initial_decrypts_to_the_profiled_hello() {
         for _ in 0..16 {
             let (len, _) = listener.recv_from(&mut datagram).unwrap();
             let packet = decode_client_initial(&datagram[..len]).unwrap();
-            assert_eq!(packet.version, 1);
+            assert_eq!(packet.version, version.wire());
             assert!(packet.scid.is_empty());
             assert_eq!(packet.dcid.len(), 8);
             assert_eq!(len, 1250);
@@ -507,6 +516,9 @@ async fn endpoint_udp_initial_decrypts_to_the_profiled_hello() {
     let transport = extension_body(&received, ext::QUIC_TRANSPORT_PARAMETERS).unwrap();
     let parameters = transport_parameters(transport);
     assert_eq!(non_grease(&parameters)[&0x04], [0x80, 0xf0, 0, 0]);
+    if version == crate::Version::V2 {
+        assert_eq!(non_grease(&parameters)[&0x11], version.wire().to_be_bytes().repeat(2));
+    }
     endpoint.close(0u32.into(), b"");
     drop(attempt);
 }

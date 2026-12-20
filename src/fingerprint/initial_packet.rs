@@ -7,7 +7,7 @@
 //! with nothing but a UDP socket: no packet capture, no root.
 
 use crate::crypto::header::aes_hp_mask;
-use crate::crypto::initial::{client_initial, server_initial};
+use crate::crypto::initial::server_initial;
 use crate::crypto::keys::{AeadPacketKey, QuicHeaderKey};
 use crate::crypto::suite::Suite;
 use crate::Error;
@@ -257,10 +257,7 @@ fn decode_client_initial_span(datagram: &[u8]) -> Result<(InitialPacket, usize),
     if datagram.len() < 7 {
         return Err(Error::Crypto("datagram too short"));
     }
-    // Long header, type Initial (0b1100_xxxx), fixed bit set.
-    if datagram[0] & 0xf0 != 0xc0 {
-        return Err(Error::Crypto("not a long-header Initial packet"));
-    }
+
 
     let mut pos = 1;
     let version = u32::from_be_bytes([
@@ -310,7 +307,12 @@ fn decode_client_initial_span(datagram: &[u8]) -> Result<(InitialPacket, usize),
     }
 
     // Undo header protection with the client Initial keys derived from the DCID.
-    let km = client_initial(&dcid);
+    let selected = crate::Version::try_from(version).map_err(|_| Error::Crypto("unknown version"))?;
+    let initial_type = if selected == crate::Version::V1 { 0xc0 } else { 0xd0 };
+    if datagram[0] & 0xf0 != initial_type {
+        return Err(Error::Crypto("not an Initial"));
+    }
+    let km = crate::crypto::initial::derive_for_version(b"client in", &dcid, selected);
     let mut packet = datagram[..packet_end].to_vec();
     let header_key = QuicHeaderKey::new(Suite::Aes128Gcm, &km.hp);
     header_key.decrypt(pn_offset, &mut packet);
