@@ -1,6 +1,6 @@
 # frivane-quic
 
-A small Rust client configuration layer for [Quinn](https://github.com/quinn-rs/quinn), using the BoringSSL-compatible TLS API in [AWS-LC](https://github.com/aws/aws-lc). It emits a Chrome-like QUIC v1 ClientHello from a versioned TOML recipe. It is an experimental snapshot, not a promise of indistinguishability from Chrome.
+A small Rust client configuration layer for [Quinn](https://github.com/quinn-rs/quinn), using the BoringSSL-compatible TLS API in [AWS-LC](https://github.com/aws/aws-lc). It emits a Chrome-like QUIC ClientHello from a versioned TOML recipe. It is an experimental snapshot, not a promise of indistinguishability from Chrome.
 
 The crate has no private workspace dependencies, application protocol labels, discovery services, embedded destinations or server-specific ALPN. The bundled browser ALPN is `h3`.
 
@@ -31,6 +31,24 @@ cargo run --example connect -- SERVER_NAME SERVER_ADDRESS
 
 Supply the address with its port. The example completes a verified QUIC handshake; it does not issue an HTTP/3 request.
 
+## Selecting a version
+
+`ClientConfig::new` keeps QUIC v1. To request RFC 9369 explicitly, use
+`ClientConfig::with_version(Profile::chrome(), Trust::System, Version::V2)`.
+Each configuration accepts one version. A failed connection never triggers
+automatic fallback. The experimental v2 path requires version information in
+the recipe and from the peer. It advertises v2 alone. This is a protocol test
+mode. The bundled Chrome measurement covers v1 only.
+
+Use `config.endpoint(bind)` for both versions. Registry Quinn parses long
+packet types in v1 order. For custom v2 runtimes, pass the socket through
+`config.adapt_socket(socket)` exactly once before calling
+`Endpoint::new_with_abstract_socket` or replacing a socket. Plain UDP rebinding
+bypasses this adaptation. The adapter translates type bits for Quinn's parser
+and authenticates the original wire headers. The RFC vectors, UDP Initial
+tests and coalesced packet tests cover this boundary. The independent Rustls
+loopback handshake covers v1. No general v2 interoperability claim is made.
+
 ## Profile data
 
 `profiles/chrome-157.toml` contains the QUIC-only recipe, including TLS lists, opaque browser extension bodies, transport limits, initial MTU, initial RTT and destination CID length. `Profile::chrome()` loads this snapshot. `Profile::from_toml(text)` accepts complete, bounded schema-v1 data and refuses unknown fields, unsupported cipher/group/signature values, private ALPNs and transport settings this adapter cannot honor. A parsed profile is immutable, owns its callback backing storage, and does not leak allocations to obtain a static lifetime.
@@ -47,13 +65,13 @@ Tests compare emitted handshake bytes with preserved Chrome observations, rather
 | Opaque extensions | Browser-observed `0x12e0` and TrustAnchorIDs `0xca34` bodies are emitted. Registry AWS-LC appends them after its permuted native extensions; their registration order is drawn once per client configuration. Chrome permutes them among the native extensions per handshake. TrustAnchorIDs is a selection hint and never installs trust roots. |
 | Transport parameters | Captured flow-control limits, 30 s idle timeout, empty source CID, 65536 datagram advertisement, `ORIGNOIP` connection options and greased version information; parameter order varies. Quinn-only parameters are removed from the TLS extension. The matching flow-control values are also installed on Quinn. Quinn's stored local datagram advertisement remains capped at 65535; this adapter changes the transmitted extension to 65536. Google's conditional RTT parameter is not synthesized. |
 | Initial packets | Random eight-byte initial destination CID, empty source CID, 1250-byte initial/minimum MTU, 100 ms initial RTT. Packet numbers, CRYPTO splitting, PING/PADDING placement, retransmission/probe scheduling and congestion behavior remain Quinn's. They do not reproduce Chrome's complete first flight. |
-| Protocols and lifetime | Client-only QUIC v1; no QUIC v2, resumption/0-RTT, real ECH configuration, HTTP/3 framing, HTTP headers, QPACK or browser networking behavior. Native TLS extensions and ECH GREASE details follow pinned AWS-LC. A matching JA4 alone is not wire equivalence. Peer certificate export is not implemented; validation still runs. |
+| Protocols and lifetime | Client-only QUIC v1 and explicit experimental v2. No resumption/0-RTT, real ECH configuration, HTTP/3 framing, HTTP headers, QPACK or browser networking behavior. Native TLS extensions and ECH GREASE details follow pinned AWS-LC. A matching JA4 alone is not wire equivalence. Peer certificate export is not implemented; validation still runs. |
 
-The local UDP test decrypts an actual emitted Initial, checks CID lengths/packet size and inspects the recovered ClientHello. A separate loopback Rustls server verifies handshake, bidirectional stream exchange, rejection of an untrusted CA and rejection of a wrong certificate name. RFC 9001 vectors and callback ownership/re-entry tests cover the cryptographic seam. No full current-browser or Internet interoperability qualification is claimed. macOS is the verified build platform for this preparation; Windows/Linux paths need their own release validation.
+The local UDP test decrypts an actual emitted Initial, checks CID lengths/packet size and inspects the recovered ClientHello. A separate loopback Rustls server verifies handshake, bidirectional stream exchange, rejection of an untrusted CA and rejection of a wrong certificate name. RFC 9001 vectors and callback ownership/re-entry tests cover the cryptographic seam. No full current-browser or Internet interoperability qualification is claimed. Platform-specific trust stores and cross-platform behavior require separate validation.
 
 ## Build and check
 
-AWS-LC compiles native code: install a C/C++ toolchain, CMake and libclang for binding generation. Use a current stable Rust toolchain. All dependencies resolve from crates.io; no `[patch]`, Git or sibling path dependencies are needed.
+A C++17 shim selects the hardware-AES negotiation preference for GREASE ECH even on software-only CPUs. It leaves instruction dispatch to AWS-LC. The shim uses a version-specific testing API in the pinned AWS-LC headers. AWS-LC compiles native code. Install a C/C++ toolchain, CMake and libclang for binding generation. Use a current stable Rust toolchain. All dependencies resolve from crates.io; no `[patch]`, Git or sibling path dependencies are needed.
 
 ```text
 cargo fmt --all -- --check

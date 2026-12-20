@@ -19,3 +19,6 @@ Quinn, AWS-LC/BoringSSL-derived inputs, ring, Rustls and other dependencies
 retain their original notices under licenses/. THIRD-PARTY-NOTICES.md indexes
 the exact copies; licenses/INDEX.json records source package versions and
 SHA-256 digests. These notices do not relicense third-party components.
+
+Version 0.2.0 adds RFC 9369 support, an adapter for registry Quinn and
+a C++ wrapper around the AWS-LC negotiation preference API.

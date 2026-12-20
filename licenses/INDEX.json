@@ -13,7 +13,8 @@
         "path": "LICENSE-MIT",
         "sha256": "f7e8ab639afef15573680c97f796166835cbeb3865175882fea41c60d106b733"
       }
-    ]
+    ],
+    "archive_sha256": "b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0"
   },
   {
     "name": "aho-corasick",
@@ -33,7 +34,8 @@
         "path": "LICENSE-MIT",
         "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
       }
-    ]
+    ],
+    "archive_sha256": "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
   },
   {
     "name": "alloc-no-stdlib",
@@ -45,7 +47,8 @@
         "path": "LICENSE",
         "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
       }
-    ]
+    ],
+    "archive_sha256": "cc7bb162ec39d46ab1ca8c77bf72e890535becd1751bb45f64c597edb4c8c6b3"
   },
   {
     "name": "alloc-stdlib",
@@ -58,7 +61,8 @@
         "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
       }
     ],
-    "notice_origin": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/ae42d22078b98549e987d2f03d12df7b984fde47/LICENSE"
+    "notice_origin": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/ae42d22078b98549e987d2f03d12df7b984fde47/LICENSE",
+    "archive_sha256": "0e76a019e91224d279006ff972f1e984179a6e9feb050adba6ce8274aef23195"
   },
   {
     "name": "aws-lc-sys",
@@ -78,7 +82,8 @@
         "path": "aws-lc/third_party/fiat/LICENSE",
         "sha256": "43e358d7b6eb109d0f51f7b3a090fd82607965767c25fadee39e922475de2061"
       }
-    ]
+    ],
+    "archive_sha256": "f09fae7be8bb3174e05c6afdb34199e6dc0c7c04ba9fa237b1967adfbde27483"
   },
   {
     "name": "base64",
@@ -94,7 +99,8 @@
         "path": "LICENSE-MIT",
         "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7"
       }
-    ]
+    ],
+    "archive_sha256": "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
   },
   {
     "name": "bindgen",
@@ -106,7 +112,8 @@
         "path": "LICENSE",
         "sha256": "c23953d9deb0a3312dbeaf6c128a657f3591acee45067612fa68405eaa4525db"
       }
-    ]
+    ],
+    "archive_sha256": "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
   },
   {
     "name": "bitflags",
@@ -122,7 +129,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
       }
-    ]
+    ],
+    "archive_sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
   },
   {
     "name": "brotli",
@@ -138,7 +146,8 @@
         "path": "LICENSE.BSD-3-Clause",
         "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
       }
-    ]
+    ],
+    "archive_sha256": "5cc91aac060a7a1e25823bdccbfb6af1875b88f17c6daac97894eed8207166b3"
   },
   {
     "name": "brotli-decompressor",
@@ -150,7 +159,8 @@
         "path": "LICENSE",
         "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
       }
-    ]
+    ],
+    "archive_sha256": "3a32acac15fe1967bc3986b2a6347dffc965602354ea6f450ad07e8bfd253583"
   },
   {
     "name": "bumpalo",
@@ -166,7 +176,8 @@
         "path": "LICENSE-MIT",
         "sha256": "65f94e99ddaf4f5d1782a6dae23f35d4293a9a01444a13135a6887017d353cee"
       }
-    ]
+    ],
+    "archive_sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
   },
   {
     "name": "bytes",
@@ -178,7 +189,8 @@
         "path": "LICENSE",
         "sha256": "45f522cacecb1023856e46df79ca625dfc550c94910078bd8aec6e02880b3d42"
       }
-    ]
+    ],
+    "archive_sha256": "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
   },
   {
     "name": "cc",
@@ -194,7 +206,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
   },
   {
     "name": "cexpr",
@@ -210,7 +223,8 @@
         "path": "LICENSE-MIT",
         "sha256": "d9771b8c6cf4426d3846de54c1febe20907f1eeadf7adfb5ade89a83bd9ea77f"
       }
-    ]
+    ],
+    "archive_sha256": "6fac387a98bb7c37292057cffc56d62ecb629900026402633ae9160df93a8766"
   },
   {
     "name": "cfg-if",
@@ -226,7 +240,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
   },
   {
     "name": "cfg_aliases",
@@ -242,7 +257,8 @@
         "path": "LICENSE",
         "sha256": "31b94860253d8ec7b4529f51901044d3b459d6292d996504a36b1bae3a36a812"
       }
-    ]
+    ],
+    "archive_sha256": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
   },
   {
     "name": "chacha20",
@@ -258,7 +274,8 @@
         "path": "LICENSE-MIT",
         "sha256": "b6f6f01b03ee7e93c0ae96d62ed39527e98a120fb951afc9de456a741ef3f204"
       }
-    ]
+    ],
+    "archive_sha256": "c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818"
   },
   {
     "name": "chacha20",
@@ -274,7 +291,8 @@
         "path": "LICENSE-MIT",
         "sha256": "b8c6939380a400f53e11923d50fcc4dd2fa1ba8339fd9d04cda38a0251b6c9b0"
       }
-    ]
+    ],
+    "archive_sha256": "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
   },
   {
     "name": "cipher",
@@ -290,7 +308,8 @@
         "path": "LICENSE-MIT",
         "sha256": "5c7bd92d1f096f12203dc1b601e3cb17484fa1b023e30b6b8edcc80e416237ec"
       }
-    ]
+    ],
+    "archive_sha256": "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
   },
   {
     "name": "clang-sys",
@@ -302,7 +321,8 @@
         "path": "LICENSE.txt",
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
       }
-    ]
+    ],
+    "archive_sha256": "157a8ba7b480713b56f4c09fd13fc3e0a22a5dfab8097ba61cbc5feef950788a"
   },
   {
     "name": "cmake",
@@ -318,7 +338,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
   },
   {
     "name": "core-foundation",
@@ -334,7 +355,8 @@
         "path": "LICENSE-MIT",
         "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
       }
-    ]
+    ],
+    "archive_sha256": "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
   },
   {
     "name": "core-foundation-sys",
@@ -350,7 +372,8 @@
         "path": "LICENSE-MIT",
         "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
       }
-    ]
+    ],
+    "archive_sha256": "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
   },
   {
     "name": "cpufeatures",
@@ -366,7 +389,8 @@
         "path": "LICENSE-MIT",
         "sha256": "ae9baa7beea910273c2f384c2a6b721fb7bd02bda3436074a1072e4ee689f985"
       }
-    ]
+    ],
+    "archive_sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
   },
   {
     "name": "cpufeatures",
@@ -382,7 +406,8 @@
         "path": "LICENSE-MIT",
         "sha256": "73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa"
       }
-    ]
+    ],
+    "archive_sha256": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
   },
   {
     "name": "crypto-common",
@@ -398,7 +423,8 @@
         "path": "LICENSE-MIT",
         "sha256": "3521672491a3479422d5fe1aca6645dd2984090f85da6e5205abfb18fb7a6897"
       }
-    ]
+    ],
+    "archive_sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
   },
   {
     "name": "deranged",
@@ -414,7 +440,8 @@
         "path": "LICENSE-MIT",
         "sha256": "231c837c45eb53f108fb48929e488965bc4fcc14e9ea21d35f50e6b99d98685b"
       }
-    ]
+    ],
+    "archive_sha256": "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
   },
   {
     "name": "dunce",
@@ -426,7 +453,8 @@
         "path": "LICENSE",
         "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
       }
-    ]
+    ],
+    "archive_sha256": "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
   },
   {
     "name": "either",
@@ -442,7 +470,8 @@
         "path": "LICENSE-MIT",
         "sha256": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
       }
-    ]
+    ],
+    "archive_sha256": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
   },
   {
     "name": "equivalent",
@@ -458,7 +487,8 @@
         "path": "LICENSE-MIT",
         "sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349"
       }
-    ]
+    ],
+    "archive_sha256": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
   },
   {
     "name": "errno",
@@ -474,7 +504,8 @@
         "path": "LICENSE-MIT",
         "sha256": "8764a597675778ddfd4e25f81b08a05dbcf089ac05662df7613fe67f150e3aa2"
       }
-    ]
+    ],
+    "archive_sha256": "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
   },
   {
     "name": "fastrand",
@@ -490,7 +521,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
   },
   {
     "name": "find-msvc-tools",
@@ -506,7 +538,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
   },
   {
     "name": "fs_extra",
@@ -518,7 +551,8 @@
         "path": "LICENSE",
         "sha256": "251ea8ccb1205ce5fa847d6e264d6b6753af62de2cecf2fd9abc0eb02c7c83fc"
       }
-    ]
+    ],
+    "archive_sha256": "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
   },
   {
     "name": "futures-core",
@@ -534,7 +568,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
       }
-    ]
+    ],
+    "archive_sha256": "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
   },
   {
     "name": "futures-task",
@@ -550,7 +585,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
       }
-    ]
+    ],
+    "archive_sha256": "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
   },
   {
     "name": "futures-util",
@@ -566,7 +602,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6652c868f35dfe5e8ef636810a4e576b9d663f3a17fb0f5613ad73583e1b88fd"
       }
-    ]
+    ],
+    "archive_sha256": "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
   },
   {
     "name": "generic-array",
@@ -578,7 +615,8 @@
         "path": "LICENSE",
         "sha256": "c09aae9d3c77b531f56351a9947bc7446511d6b025b3255312d3e3442a9a7583"
       }
-    ]
+    ],
+    "archive_sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
   },
   {
     "name": "getrandom",
@@ -594,7 +632,8 @@
         "path": "LICENSE-MIT",
         "sha256": "42fa16951ce7f24b5a467a40e5b449a1d41e662f97ca779864f053f39e097737"
       }
-    ]
+    ],
+    "archive_sha256": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
   },
   {
     "name": "getrandom",
@@ -610,7 +649,8 @@
         "path": "LICENSE-MIT",
         "sha256": "523a42c25d245dde9c015f882cec7f4555aad883382a6cf19b4b7d9b2cd5419b"
       }
-    ]
+    ],
+    "archive_sha256": "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
   },
   {
     "name": "glob",
@@ -626,7 +666,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
       }
-    ]
+    ],
+    "archive_sha256": "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
   },
   {
     "name": "hashbrown",
@@ -642,7 +683,8 @@
         "path": "LICENSE-MIT",
         "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
       }
-    ]
+    ],
+    "archive_sha256": "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
   },
   {
     "name": "hex",
@@ -658,7 +700,8 @@
         "path": "LICENSE-MIT",
         "sha256": "f7bdb3426d045cd50efd4953026e3eb5a83d0199f458a075602611b9344da5b9"
       }
-    ]
+    ],
+    "archive_sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
   },
   {
     "name": "indexmap",
@@ -674,7 +717,8 @@
         "path": "LICENSE-MIT",
         "sha256": "ecc269ef87fd38a1d98e30bfac9ba964a9dbd9315c3770fed98d4d7cb5882055"
       }
-    ]
+    ],
+    "archive_sha256": "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
   },
   {
     "name": "inout",
@@ -690,7 +734,8 @@
         "path": "LICENSE-MIT",
         "sha256": "304b898acad7f02e03d6d8832d682a3b43ee729ab5d3a069af5a36979083b6b4"
       }
-    ]
+    ],
+    "archive_sha256": "879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01"
   },
   {
     "name": "itertools",
@@ -706,7 +751,8 @@
         "path": "LICENSE-MIT",
         "sha256": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
       }
-    ]
+    ],
+    "archive_sha256": "413ee7dfc52ee1a4949ceeb7dbc8a33f2d6c088194d9f922fb8318faf1f01186"
   },
   {
     "name": "jobserver",
@@ -722,7 +768,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
   },
   {
     "name": "js-sys",
@@ -738,7 +785,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a"
   },
   {
     "name": "libc",
@@ -754,7 +802,8 @@
         "path": "LICENSE-MIT",
         "sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
       }
-    ]
+    ],
+    "archive_sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
   },
   {
     "name": "libloading",
@@ -766,7 +815,8 @@
         "path": "LICENSE",
         "sha256": "b29f8b01452350c20dd1af16ef83b598fea3053578ccc1c7a0ef40e57be2620f"
       }
-    ]
+    ],
+    "archive_sha256": "d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55"
   },
   {
     "name": "linux-raw-sys",
@@ -790,7 +840,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
   },
   {
     "name": "log",
@@ -806,7 +857,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
       }
-    ]
+    ],
+    "archive_sha256": "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
   },
   {
     "name": "lru-slab",
@@ -826,7 +878,8 @@
         "path": "LICENSE-MIT",
         "sha256": "1466d9b4f3a59bb8997fc8d5fa977ce3f6a24bb2358793c09bfdf007039f6486"
       }
-    ]
+    ],
+    "archive_sha256": "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
   },
   {
     "name": "memchr",
@@ -846,7 +899,8 @@
         "path": "LICENSE-MIT",
         "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
       }
-    ]
+    ],
+    "archive_sha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
   },
   {
     "name": "minimal-lexical",
@@ -866,7 +920,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a"
   },
   {
     "name": "mio",
@@ -878,7 +933,8 @@
         "path": "LICENSE",
         "sha256": "07919255c7e04793d8ea760d6c2ce32d19f9ff02bdbdde3ce90b1e1880929a9b"
       }
-    ]
+    ],
+    "archive_sha256": "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
   },
   {
     "name": "nom",
@@ -890,7 +946,8 @@
         "path": "LICENSE",
         "sha256": "4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0"
       }
-    ]
+    ],
+    "archive_sha256": "d273983c5a657a70a3e8f2a01329822f3b8c8172b73826411a55751e404a0a4a"
   },
   {
     "name": "num-conv",
@@ -906,7 +963,8 @@
         "path": "LICENSE-MIT",
         "sha256": "e2e245f2b566d0bfafb0f6a04c16b82d710c4e6e7d799e39bb4ef6e541b85b98"
       }
-    ]
+    ],
+    "archive_sha256": "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
   },
   {
     "name": "once_cell",
@@ -922,7 +980,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
   },
   {
     "name": "openssl-probe",
@@ -938,7 +997,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
   },
   {
     "name": "pem",
@@ -950,7 +1010,8 @@
         "path": "LICENSE.md",
         "sha256": "b7c76ff4466a3aeb6a7d903e81b651335e97d64ecb857e2ee9812a36c6fd1acf"
       }
-    ]
+    ],
+    "archive_sha256": "1d30c53c26bc5b31a98cd02d20f25a7c8567146caf63ed593a9d87b2775291be"
   },
   {
     "name": "pin-project-lite",
@@ -966,7 +1027,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
   },
   {
     "name": "pkg-config",
@@ -982,7 +1044,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
   },
   {
     "name": "powerfmt",
@@ -998,7 +1061,8 @@
         "path": "LICENSE-MIT",
         "sha256": "070dbc7dda03a29296f2d58bdb9b7331af90f2abc9f31df22875d1eabaf29852"
       }
-    ]
+    ],
+    "archive_sha256": "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
   },
   {
     "name": "prettyplease",
@@ -1014,7 +1078,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
   },
   {
     "name": "proc-macro2",
@@ -1030,7 +1095,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
   },
   {
     "name": "quinn",
@@ -1046,7 +1112,8 @@
         "path": "LICENSE-MIT",
         "sha256": "4b2d0aca6789fa39e03d6738e869ea0988cceba210ca34ebb59c15c463e93a04"
       }
-    ]
+    ],
+    "archive_sha256": "b9e20a958963c291dc322d98411f541009df2ced7b5a4f2bd52337638cfccf20"
   },
   {
     "name": "quinn-proto",
@@ -1062,7 +1129,8 @@
         "path": "LICENSE-MIT",
         "sha256": "4b2d0aca6789fa39e03d6738e869ea0988cceba210ca34ebb59c15c463e93a04"
       }
-    ]
+    ],
+    "archive_sha256": "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
   },
   {
     "name": "quinn-udp",
@@ -1078,7 +1146,8 @@
         "path": "LICENSE-MIT",
         "sha256": "4b2d0aca6789fa39e03d6738e869ea0988cceba210ca34ebb59c15c463e93a04"
       }
-    ]
+    ],
+    "archive_sha256": "af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016"
   },
   {
     "name": "quote",
@@ -1094,7 +1163,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
   },
   {
     "name": "r-efi",
@@ -1106,7 +1176,8 @@
         "path": "AUTHORS",
         "sha256": "d027e91dbc9cdbb2f1190068e498bd6b61cff022b6a032b191021ba658d96111"
       }
-    ]
+    ],
+    "archive_sha256": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
   },
   {
     "name": "rand",
@@ -1126,7 +1197,8 @@
         "path": "LICENSE-MIT",
         "sha256": "209fbbe0ad52d9235e37badf9cadfe4dbdc87203179c0899e738b39ade42177b"
       }
-    ]
+    ],
+    "archive_sha256": "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
   },
   {
     "name": "rand_core",
@@ -1146,7 +1218,8 @@
         "path": "LICENSE-MIT",
         "sha256": "8b6e9feec03e7c9a5facb26855cecd31662bf989b636bcfe79521bdf8ac863f0"
       }
-    ]
+    ],
+    "archive_sha256": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
   },
   {
     "name": "rand_pcg",
@@ -1166,7 +1239,8 @@
         "path": "LICENSE-MIT",
         "sha256": "2234e3cefee876aeb686ad89e978bdb07bf118a1186ab1cf161bcdf69d4b4f57"
       }
-    ]
+    ],
+    "archive_sha256": "eb95882a1e14462c69aea9984bb261293ccfe6022ef8de0eda18bd5afb0052df"
   },
   {
     "name": "rcgen",
@@ -1178,7 +1252,8 @@
         "path": "LICENSE",
         "sha256": "2ff0e21d54b189664c884c142f7a608aae1515524b72e6b1ca251577760d44cf"
       }
-    ]
+    ],
+    "archive_sha256": "75e669e5202259b5314d1ea5397316ad400819437857b90861765f24c4cf80a2"
   },
   {
     "name": "regex",
@@ -1194,7 +1269,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
       }
-    ]
+    ],
+    "archive_sha256": "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
   },
   {
     "name": "regex-automata",
@@ -1210,7 +1286,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
       }
-    ]
+    ],
+    "archive_sha256": "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
   },
   {
     "name": "regex-syntax",
@@ -1230,7 +1307,8 @@
         "path": "src/unicode_tables/LICENSE-UNICODE",
         "sha256": "74db5baf44a41b1000312c673544b3374e4198af5605c7f9080a402cec42cfa3"
       }
-    ]
+    ],
+    "archive_sha256": "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
   },
   {
     "name": "ring",
@@ -1262,7 +1340,8 @@
         "path": "src/polyfill/once_cell/LICENSE-MIT",
         "sha256": "6ee2ed6c77710de911761acd5fc1ad1da00f476beb1a7ef27e78c2d1858deafc"
       }
-    ]
+    ],
+    "archive_sha256": "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7"
   },
   {
     "name": "rustc-hash",
@@ -1278,7 +1357,8 @@
         "path": "LICENSE-MIT",
         "sha256": "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652"
       }
-    ]
+    ],
+    "archive_sha256": "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d"
   },
   {
     "name": "rustix",
@@ -1302,7 +1382,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
   },
   {
     "name": "rustls",
@@ -1322,7 +1403,8 @@
         "path": "LICENSE-MIT",
         "sha256": "709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c"
       }
-    ]
+    ],
+    "archive_sha256": "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
   },
   {
     "name": "rustls-native-certs",
@@ -1346,7 +1428,8 @@
         "path": "LICENSE-MIT",
         "sha256": "709e3175b4212f7b13aa93971c9f62ff8c69ec45ad8c6532a7e0c41d7a7d6f8c"
       }
-    ]
+    ],
+    "archive_sha256": "4a073f5dc7469f984c52ad2752b63b0807745133b6de880b7b64c1ac4c48aec4"
   },
   {
     "name": "rustls-pki-types",
@@ -1362,7 +1445,8 @@
         "path": "LICENSE-MIT",
         "sha256": "9117d922e667125508dde62b02c1f57ed22f5ad21eb536aa2e2d99e1c796e639"
       }
-    ]
+    ],
+    "archive_sha256": "102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb"
   },
   {
     "name": "rustls-webpki",
@@ -1374,7 +1458,8 @@
         "path": "LICENSE",
         "sha256": "5b698ca13897be3afdb7174256fa1574f8c6892b8bea1a66dd6469d3fe27885a"
       }
-    ]
+    ],
+    "archive_sha256": "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5"
   },
   {
     "name": "rustversion",
@@ -1390,7 +1475,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
   },
   {
     "name": "schannel",
@@ -1402,7 +1488,8 @@
         "path": "LICENSE.md",
         "sha256": "aa72991ac35b4de0034da0afe943e62b48c4092fc2ba13ae47806d8e9a4ad551"
       }
-    ]
+    ],
+    "archive_sha256": "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
   },
   {
     "name": "security-framework",
@@ -1418,7 +1505,8 @@
         "path": "LICENSE-MIT",
         "sha256": "91e934255ba3b2f21103d68c5581c23ef34aa95c4628e4405b8c901935e11c69"
       }
-    ]
+    ],
+    "archive_sha256": "b7f4bc775c73d9a02cde8bf7b2ec4c9d12743edf609006c7facc23998404cd1d"
   },
   {
     "name": "security-framework-sys",
@@ -1434,7 +1522,8 @@
         "path": "LICENSE-MIT",
         "sha256": "91e934255ba3b2f21103d68c5581c23ef34aa95c4628e4405b8c901935e11c69"
       }
-    ]
+    ],
+    "archive_sha256": "6ce2691df843ecc5d231c0b14ece2acc3efb62c0a398c7e1d875f3983ce020e3"
   },
   {
     "name": "serde",
@@ -1450,7 +1539,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
   },
   {
     "name": "serde_core",
@@ -1466,7 +1556,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
   },
   {
     "name": "serde_derive",
@@ -1482,7 +1573,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
   },
   {
     "name": "serde_spanned",
@@ -1498,7 +1590,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
       }
-    ]
+    ],
+    "archive_sha256": "bf41e0cfaf7226dca15e8197172c295a782857fcb97fad1808a166870dee75a3"
   },
   {
     "name": "shlex",
@@ -1514,7 +1607,8 @@
         "path": "LICENSE-MIT",
         "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
       }
-    ]
+    ],
+    "archive_sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
   },
   {
     "name": "shlex",
@@ -1530,7 +1624,8 @@
         "path": "LICENSE-MIT",
         "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1"
       }
-    ]
+    ],
+    "archive_sha256": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
   },
   {
     "name": "slab",
@@ -1542,7 +1637,8 @@
         "path": "LICENSE",
         "sha256": "8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18"
       }
-    ]
+    ],
+    "archive_sha256": "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
   },
   {
     "name": "socket2",
@@ -1558,7 +1654,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
   },
   {
     "name": "subtle",
@@ -1570,7 +1667,8 @@
         "path": "LICENSE",
         "sha256": "d1fc1bc0d155df60b2e7705b6b2ae02a05c96f948e1cec6e2fb86360b09f346b"
       }
-    ]
+    ],
+    "archive_sha256": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
   },
   {
     "name": "syn",
@@ -1586,7 +1684,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
   },
   {
     "name": "syn",
@@ -1602,7 +1701,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
   },
   {
     "name": "tempfile",
@@ -1618,7 +1718,8 @@
         "path": "LICENSE-MIT",
         "sha256": "8b427f5bc501764575e52ba4f9d95673cf8f6d80a86d0d06599852e1a9a20a36"
       }
-    ]
+    ],
+    "archive_sha256": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
   },
   {
     "name": "thiserror",
@@ -1634,7 +1735,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
   },
   {
     "name": "thiserror-impl",
@@ -1650,7 +1752,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
   },
   {
     "name": "time",
@@ -1666,7 +1769,8 @@
         "path": "LICENSE-MIT",
         "sha256": "2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc"
       }
-    ]
+    ],
+    "archive_sha256": "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134"
   },
   {
     "name": "time-core",
@@ -1682,7 +1786,8 @@
         "path": "LICENSE-MIT",
         "sha256": "2537228d9a1b44a5dc595241349cae7090b326c8de165aaf89bfddef4a00d0fc"
       }
-    ]
+    ],
+    "archive_sha256": "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
   },
   {
     "name": "tinyvec",
@@ -1702,7 +1807,8 @@
         "path": "LICENSE-APACHE.md",
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
       }
-    ]
+    ],
+    "archive_sha256": "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
   },
   {
     "name": "tokio",
@@ -1714,7 +1820,8 @@
         "path": "LICENSE",
         "sha256": "253cd04c6714889df2d32f3f64d669179a1c95c76ac43c40882c52eb06bc3552"
       }
-    ]
+    ],
+    "archive_sha256": "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
   },
   {
     "name": "tokio-macros",
@@ -1726,7 +1833,8 @@
         "path": "LICENSE",
         "sha256": "0b83dc40cba89b9922bb84b0a9c7d2768ce37c1d7e138b7424fd4549915778c9"
       }
-    ]
+    ],
+    "archive_sha256": "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e"
   },
   {
     "name": "toml",
@@ -1742,7 +1850,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
       }
-    ]
+    ],
+    "archive_sha256": "dc1beb996b9d83529a9e75c17a1686767d148d70663143c7854d8b4a09ced362"
   },
   {
     "name": "toml_datetime",
@@ -1758,7 +1867,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
       }
-    ]
+    ],
+    "archive_sha256": "22cddaf88f4fbc13c51aebbf5f8eceb5c7c5a9da2ac40a13519eb5b0a0e8f11c"
   },
   {
     "name": "toml_edit",
@@ -1774,7 +1884,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
       }
-    ]
+    ],
+    "archive_sha256": "41fe8c660ae4257887cf66394862d21dbca4a6ddd26f04a3560410406a2f819a"
   },
   {
     "name": "toml_write",
@@ -1790,7 +1901,8 @@
         "path": "LICENSE-MIT",
         "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
       }
-    ]
+    ],
+    "archive_sha256": "5d99f8c9a7727884afe522e9bd5edbfc91a3312b36a77b5fb8926e4c31a41801"
   },
   {
     "name": "tracing",
@@ -1802,7 +1914,8 @@
         "path": "LICENSE",
         "sha256": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1"
       }
-    ]
+    ],
+    "archive_sha256": "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100"
   },
   {
     "name": "tracing-attributes",
@@ -1814,7 +1927,8 @@
         "path": "LICENSE",
         "sha256": "898b1ae9821e98daf8964c8d6c7f61641f5f5aa78ad500020771c0939ee0dea1"
       }
-    ]
+    ],
+    "archive_sha256": "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
   },
   {
     "name": "tracing-core",
@@ -1830,7 +1944,8 @@
         "path": "src/spin/LICENSE",
         "sha256": "58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79"
       }
-    ]
+    ],
+    "archive_sha256": "db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a"
   },
   {
     "name": "typenum",
@@ -1850,7 +1965,8 @@
         "path": "LICENSE-MIT",
         "sha256": "a825bd853ab71619a4923d7b4311221427848070ff44d990da39b0b274c1683f"
       }
-    ]
+    ],
+    "archive_sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
   },
   {
     "name": "unicode-ident",
@@ -1870,7 +1986,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
   },
   {
     "name": "untrusted",
@@ -1882,7 +1999,8 @@
         "path": "LICENSE.txt",
         "sha256": "7abd9b6960dcf7d4d0a48606a5b71bfe37d472db68d70637f3a58a56785f1621"
       }
-    ]
+    ],
+    "archive_sha256": "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
   },
   {
     "name": "version_check",
@@ -1898,7 +2016,8 @@
         "path": "LICENSE-MIT",
         "sha256": "b7e650f3fce5c53249d1cdc608b54df156a97edd636cf9d23498d0cfe7aec63e"
       }
-    ]
+    ],
+    "archive_sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
   },
   {
     "name": "wasi",
@@ -1918,7 +2037,8 @@
         "path": "LICENSE-MIT",
         "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
       }
-    ]
+    ],
+    "archive_sha256": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
   },
   {
     "name": "wasm-bindgen",
@@ -1934,7 +2054,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c"
   },
   {
     "name": "wasm-bindgen-macro",
@@ -1950,7 +2071,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9"
   },
   {
     "name": "wasm-bindgen-macro-support",
@@ -1966,7 +2088,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a"
   },
   {
     "name": "wasm-bindgen-shared",
@@ -1982,7 +2105,8 @@
         "path": "LICENSE-MIT",
         "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
       }
-    ]
+    ],
+    "archive_sha256": "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
   },
   {
     "name": "web-time",
@@ -1998,7 +2122,8 @@
         "path": "LICENSE-MIT",
         "sha256": "f428305bbf2e70fbd807af0f3c7ac1b7acfb95311640f451e9d2e48db6d7e96b"
       }
-    ]
+    ],
+    "archive_sha256": "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
   },
   {
     "name": "windows-link",
@@ -2014,7 +2139,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
   },
   {
     "name": "windows-sys",
@@ -2030,7 +2156,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
   },
   {
     "name": "windows-sys",
@@ -2046,7 +2173,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
   },
   {
     "name": "windows-targets",
@@ -2062,7 +2190,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
   },
   {
     "name": "windows_aarch64_gnullvm",
@@ -2078,7 +2207,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
   },
   {
     "name": "windows_aarch64_msvc",
@@ -2094,7 +2224,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
   },
   {
     "name": "windows_i686_gnu",
@@ -2110,7 +2241,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
   },
   {
     "name": "windows_i686_gnullvm",
@@ -2126,7 +2258,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
   },
   {
     "name": "windows_i686_msvc",
@@ -2142,7 +2275,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
   },
   {
     "name": "windows_x86_64_gnu",
@@ -2158,7 +2292,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
   },
   {
     "name": "windows_x86_64_gnullvm",
@@ -2174,7 +2309,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
   },
   {
     "name": "windows_x86_64_msvc",
@@ -2190,7 +2326,8 @@
         "path": "license-mit",
         "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
       }
-    ]
+    ],
+    "archive_sha256": "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
   },
   {
     "name": "winnow",
@@ -2202,7 +2339,8 @@
         "path": "LICENSE-MIT",
         "sha256": "cb5aedb296c5246d1f22e9099f925a65146f9f0d6b4eebba97fd27a6cdbbab2d"
       }
-    ]
+    ],
+    "archive_sha256": "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945"
   },
   {
     "name": "yasna",
@@ -2223,7 +2361,8 @@
         "sha256": "6e81324fbba048f701335254fb076e1d74ae4c8486ae8ef53e56cd6a56a82a89"
       }
     ],
-    "notice_origin": "https://github.com/qnighy/yasna.rs/tree/b7e65f9a4c317494cce2d18ea02b3d6eaaea7985; exact texts retained from original packaging/licenses/yasna"
+    "notice_origin": "https://github.com/qnighy/yasna.rs/tree/b7e65f9a4c317494cce2d18ea02b3d6eaaea7985; exact texts retained from original packaging/licenses/yasna",
+    "archive_sha256": "e17bb3549cc1321ae1296b9cdc2698e2b6cb1992adfa19a8c72e5b7a738f44cd"
   },
   {
     "name": "zeroize",
@@ -2239,7 +2378,8 @@
         "path": "LICENSE-MIT",
         "sha256": "8c7516d4b27b1e495be5e38b612298b63de48d05f49cdac94f70f3cd70f8864b"
       }
-    ]
+    ],
+    "archive_sha256": "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa"
   },
   {
     "name": "zeroize_derive",
@@ -2255,6 +2395,7 @@
         "path": "LICENSE-MIT",
         "sha256": "b8c6939380a400f53e11923d50fcc4dd2fa1ba8339fd9d04cda38a0251b6c9b0"
       }
-    ]
+    ],
+    "archive_sha256": "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328"
   }
 ]
